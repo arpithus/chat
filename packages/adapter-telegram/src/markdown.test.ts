@@ -217,6 +217,15 @@ describe("TelegramFormatConverter", () => {
       );
     });
 
+    it("keeps the blank line between quoted paragraphs", () => {
+      expect(
+        converter.fromAst(converter.toAst("> first\n>\n> second"))
+      ).toBe(">first\n>\n>second");
+      expect(converter.fromAst(converter.toAst("> first\n> second"))).toBe(
+        ">first\n>second"
+      );
+    });
+
     it("renders thematic break as escaped em-dashes", () => {
       expect(converter.fromAst(converter.toAst("---"))).toBe("———");
     });
