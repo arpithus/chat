@@ -339,7 +339,7 @@ function renderMarkdownV2(node: Nodes): string {
     }
 
     case "blockquote": {
-      const inner = node.children.map(renderMarkdownV2).join("\n");
+      const inner = node.children.map(renderMarkdownV2).join("\n\n");
       return inner
         .split("\n")
         .map((line) => `>${line}`)
